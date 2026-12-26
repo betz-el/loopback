@@ -93,6 +93,7 @@
     .reuse { background: var(--panel); }
     .reuse p, .request p { max-width: 56ch; }
     .request { scroll-margin-top: 1rem; }
+    .pickup-form { display: block; width: 100%; max-width: 42rem; min-height: 36rem; margin-top: 1.25rem; border: 1px solid var(--line); border-radius: .4rem; background: #fff; }
     .footer { padding-block: 1.25rem; color: var(--muted); }
 
     @media (max-width: 45rem) {
@@ -140,7 +141,7 @@
         </article>
         <article>
           <h2>Have data to erase?</h2>
-          <p>Ask for secure data wiping when you request a pickup. The suggested contribution is $20 to $40 per device.</p>
+          <p>Ask for secure data wiping when you request a pickup. We suggest contributing $20 to $40 per device.</p>
         </article>
       </div>
     </section>
@@ -164,8 +165,8 @@
       <div class="wrap">
         <h2>Request a pickup</h2>
         <p>Send us your town, a short list of your electronics, and one way to reach you. Leave out your street address for now.</p>
-        <!-- Replace the current pickup link with the verified public intake form before publishing this rebuild. -->
-        <a class="button" href="mailto:loopback@fastmail.com?subject=LoopBack%20pickup%20request&amp;body=Town%3A%0AItems%3A%0A">Email for a pickup</a>
+        <iframe class="pickup-form" src="https://tally.so/embed/zEeAL8?hideTitle=1" title="LoopBack pickup request" loading="lazy" width="640" height="600"></iframe>
+        <p class="details"><a href="https://tally.so/r/zEeAL8">Open the pickup form directly</a></p>
       </div>
     </section>
   </main>
