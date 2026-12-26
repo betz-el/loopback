@@ -1,57 +1,176 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="LoopBack offers free doorstep pickup for most electronics in La Grange Park and nearby Chicagoland suburbs. No drop-off needed.">
-<meta name="theme-color" content="#0a0a0a">
-<title>LoopBack | Free electronics pickup near La Grange Park</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap');
-:root{color-scheme:dark;--bg:#0a0a0a;--paper:#f5f2eb;--soft:#c8c6bd;--lime:#b8ff57;--line:#383a33}
-*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--paper);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
-a{color:var(--lime);text-underline-offset:.19em}a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}.wrap{width:min(68rem,calc(100% - 2.5rem));margin:auto}
-.skip{position:absolute;left:1rem;top:-8rem;background:var(--bg);padding:.5rem 1rem;z-index:2}.skip:focus{top:.5rem}
-header{border-bottom:1px solid var(--line)}nav{min-height:4.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.wordmark{text-decoration:none;color:var(--paper);font-size:1.3rem;font-weight:700;letter-spacing:-.045em}.wordmark span{color:var(--lime)}.nav-link{font-weight:700;font-size:.9rem}
-.hero{background:radial-gradient(ellipse at 77% 20%,#b8ff5724,transparent 48%),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,#ffffff0a 0 1px,transparent 1px 48px);border-bottom:1px solid var(--line)}
-.hero .wrap{padding:clamp(3rem,11vw,7.5rem) 0}.eyebrow{color:var(--lime);font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-h1,h2{font-family:"Bebas Neue","Arial Narrow",system-ui,sans-serif;font-weight:400;line-height:.95;margin:0}h1{font-size:clamp(3.1rem,8.9vw,7.7rem);max-width:14ch}h2{font-size:clamp(2.5rem,5.7vw,4.3rem)}
-.hero p:not(.eyebrow){font-size:clamp(1.06rem,2.7vw,1.34rem);max-width:45ch}.button{display:inline-flex;background:var(--lime);color:#0a0a0a;border-radius:.25rem;padding:.75rem 1.05rem;text-decoration:none;font-weight:700;min-height:44px;align-items:center}.button:hover{background:#d2ff9a}
-section{padding:clamp(2.4rem,7vw,4.5rem) 0;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:1.45rem 0 0}.grid li{background:#171915;border:1px solid var(--line);padding:1rem}.grid strong{display:block;margin:.5rem 0 .2rem}.num{color:var(--lime);font-weight:700}.muted{color:var(--soft)}.measure{max-width:65ch}footer{padding:1.3rem 0;color:var(--soft);font-size:.9rem}
-@media(max-width:44rem){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request doorstep electronics pickup in Chicago and nearby suburbs. Most items are free to pick up, and working devices can get a second life.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>LoopBack | Electronics pickup in Chicago and nearby suburbs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0a0a0a;
+      --text: #f5f2eb;
+      --accent: #b8ff57;
+      --muted: #c6c7bf;
+      --line: #353a2d;
+      --panel: #141711;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 "DM Sans", system-ui, sans-serif;
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    p + p { margin-top: .8rem; }
+
+    .wrap { width: min(69rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    .skip { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .7rem; background: var(--background); }
+    .skip:not(:focus) { transform: translateY(-150%); }
+    .header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; gap: 1rem; }
+    .brand { font-size: 1.4rem; font-weight: 700; text-decoration: none; letter-spacing: -.06em; }
+    .brand span, .location { color: var(--accent); }
+    .header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+    .header nav a { font-weight: 600; }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 76% 12%, #b8ff5729, transparent 56%),
+        repeating-linear-gradient(90deg, #f5f2eb0b 0 1px, transparent 1px 40px),
+        repeating-linear-gradient(0deg, #f5f2eb0b 0 1px, transparent 1px 40px);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
+      align-items: end;
+      gap: clamp(1.75rem, 6vw, 5rem);
+      padding-block: clamp(3rem, 8vw, 7rem);
+    }
+    .location { margin-bottom: .8rem; font-weight: 700; }
+    h1, h2 {
+      font-family: "Bebas Neue", "Arial Narrow", system-ui, sans-serif;
+      font-weight: 400;
+      line-height: .94;
+    }
+    h1 { max-width: 10ch; font-size: clamp(3.25rem, 8vw, 7.5rem); }
+    h2 { font-size: clamp(2.3rem, 5vw, 4rem); }
+    h3 { font-size: 1.15rem; line-height: 1.3; }
+    .tagline { margin-top: 1rem; font-size: clamp(1.1rem, 2.3vw, 1.45rem); }
+    .pickup-card { padding: clamp(1.25rem, 3vw, 2rem); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+    .pickup-card p { color: var(--muted); }
+    .pickup-card strong { color: var(--text); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: .65rem 1rem;
+      margin-top: 1.1rem;
+      background: var(--accent);
+      border-radius: .25rem;
+      color: var(--background);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: #d1ff9b; }
+    .section { padding-block: clamp(2.75rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+    .section h2 { margin-bottom: 1.25rem; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); }
+    .columns article + article { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 5vw, 4rem); }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+    .steps li { border-top: 2px solid var(--accent); background: var(--panel); padding: 1.15rem; }
+    .steps p, .details { margin-top: .5rem; color: var(--muted); }
+    .reuse { background: var(--panel); }
+    .reuse p, .request p { max-width: 56ch; }
+    .request { scroll-margin-top: 1rem; }
+    .footer { padding-block: 1.25rem; color: var(--muted); }
+
+    @media (max-width: 45rem) {
+      .hero-inner, .columns, .steps { grid-template-columns: 1fr; }
+      .columns article + article { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 0; }
+    }
+    @media (max-width: 27rem) {
+      .header nav { gap: .25rem .75rem; }
+      .header nav a { font-size: .9rem; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main"><a class="wordmark" href="./">Loop<span>Back</span></a><a class="nav-link" href="#pickup">Request a pickup</a></nav></header>
-<main id="main">
-<div class="hero"><div class="wrap">
-<p class="eyebrow">Chicago and Nearby Suburbs</p>
-<h1>Close the loop on your old electronics.</h1>
-<p>Old laptop in the closet? Box of cables you keep moving around? LoopBack offers free doorstep pickup for most electronics. No drop-off needed.</p>
-<a class="button" href="#pickup">Request a pickup</a>
-</div></div>
-<section><div class="wrap">
-<h2>How pickup works</h2>
-<ol class="grid">
-<li><span class="num">01</span><strong>Tell us what you have</strong><span class="muted">Share your town and a short list of items. No street address needed yet.</span></li>
-<li><span class="num">02</span><strong>Set a time</strong><span class="muted">We’ll confirm what we can take and arrange a doorstep pickup or nearby meetup.</span></li>
-<li><span class="num">03</span><strong>Adaptive reuse</strong><span class="muted">Whenever we can, we pass working devices along to neighbors who could use them to learn, work, or stay connected. We recycle electronics that can’t be reused.</span></li>
-</ol>
-</div></section>
-<section><div class="wrap measure">
-<h2>What we pick up</h2>
-<p>Laptops, desktops, phones, tablets, cables, chargers, and small computer accessories. Working or not, tell us what you’ve got and we’ll let you know.</p>
-<p class="muted">We also pick up TVs, printers, and devices with swollen batteries. A fee may apply for safe removal.</p>
-<p class="muted">If you’d like secure data wiping, ask when you reach out. It’s optional and only done on request.</p>
-</div></section>
-<section id="pickup"><div class="wrap">
-<h2>Ready to clear out that closet?</h2>
-<p>Email your town and a short list of what you’d like picked up.</p>
-<a class="button" href="mailto:loopback@fastmail.com?subject=LoopBack%20pickup%20request&amp;body=Town%3A%0AItems%3A%0A">Email for a pickup</a>
-</div></section>
-</main>
-<footer><div class="wrap">LoopBack · Community electronics pickup in Chicagoland</div></footer>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">Loop<span>Back</span></a>
+      <nav aria-label="On this page">
+        <a href="#items">What we take</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="location">Chicago and Nearby Suburbs</p>
+          <h1 id="headline">Electronics pickup at your door</h1>
+          <p class="tagline">Close the loop on your old electronics.</p>
+        </div>
+        <div class="pickup-card">
+          <p><strong>Pickup is free for most electronics.</strong> Tell us what you have and we’ll arrange a doorstep pickup or meet you nearby.</p>
+          <p>Tuesday through Thursday, 10 a.m. to 2 p.m.</p>
+          <a class="button" href="#pickup">Request a pickup</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="items">
+      <div class="wrap columns">
+        <article>
+          <h2>What we pick up</h2>
+          <p>Laptops, desktop computers, phones, tablets, cables, chargers, and small computer accessories. We take working and broken electronics.</p>
+          <p class="details">TVs, printers, and devices with swollen batteries may have a fee for safe removal. Tell us about these when you request a pickup.</p>
+        </article>
+        <article>
+          <h2>Have data to erase?</h2>
+          <p>Ask for secure data wiping when you request a pickup. The suggested contribution is $20 to $40 per device.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <h2>How pickup works</h2>
+        <ol class="steps" role="list">
+          <li><h3>Tell us what you have</h3><p>Share your town, what you want picked up, and how to reach you.</p></li>
+          <li><h3>Pick a time and place</h3><p>We’ll confirm what we can take and let you know about any fees before we schedule.</p></li>
+          <li><h3>Hand off your electronics</h3><p>We’ll come to your door or meet you nearby. You can share a street address after we confirm, if needed.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="section reuse">
+      <div class="wrap">
+        <h2>Give working devices a second life</h2>
+        <p>When we can, we pass working devices along to neighbors who could use them for school, work, or staying connected. We recycle electronics that can’t be reused.</p>
+      </div>
+    </section>
+    <section class="section request" id="pickup">
+      <div class="wrap">
+        <h2>Request a pickup</h2>
+        <p>Send us your town, a short list of your electronics, and one way to reach you. Leave out your street address for now.</p>
+        <!-- Replace the current pickup link with the verified public intake form before publishing this rebuild. -->
+        <a class="button" href="mailto:loopback@fastmail.com?subject=LoopBack%20pickup%20request&amp;body=Town%3A%0AItems%3A%0A">Email for a pickup</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">LoopBack · Community electronics pickup in Chicagoland</div>
+  </footer>
 </body>
 </html>
